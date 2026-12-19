@@ -1,95 +1,99 @@
-# TaskFlow — MERN Task Management Application
+# TaskFlow — MERN Task Management App
 
-A full-stack task management application built using the MERN stack. TaskFlow helps users create, organize, track, and manage daily tasks through a clean and responsive dashboard.
+TaskFlow is a full-stack task management application built using the MERN stack. It provides a clean dashboard to create, organize, track, and manage daily tasks.
 
 ## Features
 
-- **Dashboard:** View total, pending, in-progress, and completed tasks.
-- **Task Management:** Create, view, edit, and delete tasks.
-- **Status Tracking:** Move tasks between Pending, In Progress, and Completed.
+- **Dashboard:** View task statistics and an overview of your tasks.
+- **Task Management:** Create, edit, and delete tasks.
+- **Task Status:** Organize tasks into Pending, In Progress, and Completed.
 - **Priority Management:** Assign Low, Medium, or High priority.
-- **Due Dates:** Set and view task deadlines.
-- **Search:** Find tasks using keywords.
-- **Filtering:** Filter tasks by status.
-- **Database Persistence:** Store tasks in MongoDB.
-- **Validation and Error Handling:** Handle invalid input and API errors.
-- **Responsive Interface:** Use the application across different screen sizes.
+- **Due Dates:** Set deadlines for individual tasks.
+- **Search:** Find tasks using their titles.
+- **Filtering:** Filter tasks by their current status.
+- **Database Integration:** Store task information using MongoDB.
+- **Responsive Interface:** Clean and organized user interface.
+
+## Screenshots
+
+### Dashboard
+![TaskFlow Dashboard](screenshots/dashboard.png)
+
+### Create New Task
+![Create Task](screenshots/create-task.png)
+
+### Edit Task
+![Edit Task](screenshots/edit-task.png)
+
+### Task List and Filters
+![Task List](screenshots/task-list.png)
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | React.js |
-| Build Tool | Vite |
-| Styling | CSS |
-| Icons | Lucide React |
-| API Requests | Axios |
-| Backend | Node.js |
-| Server Framework | Express.js |
-| Database | MongoDB |
-| ODM | Mongoose |
-| Version Control | Git and GitHub |
+**Frontend**
+- React.js
+- Vite
+- CSS
+- Axios
+- Lucide React
+
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- dotenv
+- CORS
 
 ## Project Structure
 
 ```text
-taskflow/
+TaskFlow/
 ├── client/
+│   ├── public/
 │   └── src/
+│       ├── assets/
 │       ├── services/
-│       │   └── api.js
 │       ├── App.jsx
 │       ├── App.css
+│       ├── index.css
 │       └── main.jsx
-│
 ├── server/
 │   ├── config/
-│   │   └── db.js
 │   ├── controllers/
-│   │   └── taskController.js
 │   ├── middleware/
-│   │   └── errorMiddleware.js
 │   ├── models/
-│   │   └── Task.js
 │   ├── routes/
-│   │   └── taskRoutes.js
 │   ├── .env.example
 │   └── server.js
-│
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+## Installation and Setup
 
 ### Prerequisites
 
-Install the following:
-
-- Node.js (version 24 recommended for this project)
-- npm
-- MongoDB Atlas account or a local MongoDB instance
+- Node.js and npm
+- MongoDB Atlas account or a MongoDB instance
 - Git
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd taskflow
+git clone https://github.com/shady-me/TaskFlow.git
+cd TaskFlow
 ```
 
-### 2. Install backend dependencies
+### 2. Configure the backend
 
 ```bash
 cd server
 npm install
 ```
 
-### 3. Configure environment variables
-
-Create a `.env` file inside the `server` directory.
-
-Add:
+Create a `.env` file inside the `server` directory:
 
 ```env
 PORT=5001
@@ -97,13 +101,9 @@ MONGO_URI=your_mongodb_connection_string
 NODE_ENV=development
 ```
 
-Replace the MongoDB placeholder with your own connection string.
+Replace the MongoDB placeholder with your own connection string. Never commit your actual `.env` file.
 
-Never commit your `.env` file or expose database credentials.
-
-### 4. Start the backend
-
-From the `server` directory:
+Start the backend:
 
 ```bash
 npm run dev
@@ -113,22 +113,17 @@ The backend runs at:
 
 `http://localhost:5001`
 
-### 5. Install frontend dependencies
+### 3. Configure the frontend
 
 Open a second terminal:
 
 ```bash
-cd taskflow/client
+cd client
 npm install
-```
-
-### 6. Start the frontend
-
-```bash
 npm run dev
 ```
 
-Open the Vite URL displayed in your terminal. The default is:
+The frontend runs at:
 
 `http://localhost:5173`
 
@@ -138,58 +133,38 @@ Base URL: `http://localhost:5001/api/tasks`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/tasks` | Retrieve all tasks |
-| GET | `/api/tasks/:id` | Retrieve a specific task |
-| POST | `/api/tasks` | Create a task |
-| PUT | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/` | Retrieve all tasks |
+| GET | `/:id` | Retrieve a task by ID |
+| POST | `/` | Create a new task |
+| PUT | `/:id` | Update an existing task |
+| DELETE | `/:id` | Delete a task |
 
-### Supported Task Fields
+## Environment Variables
 
-- `title`
-- `description`
-- `status`
-- `priority`
-- `dueDate`
-
-### Supported Status Values
-
-- Pending
-- In Progress
-- Completed
-
-### Supported Priority Values
-
-- Low
-- Medium
-- High
-
-## Database
-
-TaskFlow uses MongoDB with Mongoose to store task information.
-
-The task schema includes validation, default values, and automatic creation and update timestamps.
-
-## Screenshots
-
-Screenshots of the completed application will be added here.
-
-## Development Tools and AI Assistance
-
-ChatGPT was used to assist with development planning, code explanations, debugging, and documentation.
-
-Code0 usage will be documented separately after completing and verifying the actual Code0 development activities.
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port |
+| `MONGO_URI` | MongoDB connection string |
+| `NODE_ENV` | Application environment |
 
 ## Future Improvements
 
 - User authentication and authorization
-- Individual user task management
-- Deployment with a live database
-- Task sorting and advanced filtering
-- Improved dashboard analytics
+- Individual user task dashboards
+- Task reminders and notifications
+- Advanced sorting and filtering
+- Deployment with a production database
 
 ## Author
 
 **Abhishek Rakhonde**
 
-GitHub: https://github.com/shady-me
+GitHub: [shady-me](https://github.com/shady-me)
+
+## Repository
+
+[View TaskFlow on GitHub](https://github.com/shady-me/TaskFlow)
+
+---
+
+Built as a full-stack MERN application to practice frontend development, REST API design, backend development, and database integration.
